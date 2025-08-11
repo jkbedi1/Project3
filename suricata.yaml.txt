@@ -1,0 +1,41 @@
+# /etc/suricata/suricata.yaml  (CYT160 lab)
+%YAML 1.1
+---
+vars:
+  address-groups:
+    HOME_NET: "[192.168.0.0/16,10.0.0.0/8,172.16.0.0/12]"
+  port-groups:
+    HTTP_PORTS: "80,8080,8000,8888"
+    HTTPS_PORTS: "443"
+    MQTT_PORTS: "1883"
+default-rule-path: /etc/suricata/rules
+rule-files:
+  - local.rules
+af-packet:
+  - interface: any
+    cluster-type: cluster_flow
+    cluster-id: 99
+    defrag: yes
+    use-mmap: yes
+outputs:
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: /var/log/suricata/eve.json
+      community-id: true
+      types:
+        - alert
+        - flow
+        - http
+        - dns
+        - tls
+        - anomaly
+logging:
+  default-log-level: notice
+  outputs:
+    - console:
+        enabled: yes
+    - file:
+        enabled: yes
+        level: info
+        filename: /var/log/suricata/suricata.log

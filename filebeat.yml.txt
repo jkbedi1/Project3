@@ -1,0 +1,19 @@
+filebeat.inputs: []
+filebeat.modules:
+  - module: suricata
+setup.kibana:
+  host: "http://localhost:5601"
+output.elasticsearch:
+  hosts: ["https://localhost:9200"]
+  protocol: "https"
+  username: "elastic"
+  password: "changeme"
+  ssl:
+    verification_mode: none
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
